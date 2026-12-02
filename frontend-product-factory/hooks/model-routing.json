@@ -1,0 +1,304 @@
+{
+  "version": "1.0.0",
+  "defaultProfile": "cross-family",
+  "fallbackPolicy": {
+    "avoidAiCreditsWhenFallbackAvailable": true,
+    "switchOnQuotaZero": true,
+    "switchOnCapacityError": true,
+    "hotSwitchInSwarm": true
+  },
+  "profiles": {
+    "cross-family": {
+      "description": "Balanced Gemini 4 + Claude 5.5 cross-family FE delivery & adversarial debate (recommended).",
+      "roles": {
+        "coordinator": {
+          "swarmWorker": "coordinator",
+          "subagentModel": "",
+          "primary": "Orchestrator (Neon)",
+          "fallbacks": [
+            "Orchestrator (Carbon)",
+            "Gemini 4 Neon (XHigh)",
+            "Claude Sonnet 5.5 (High)"
+          ]
+        },
+        "fe-architect": {
+          "swarmWorker": "fe-arch",
+          "subagentModel": "pro",
+          "primary": "Gemini 4 Carbon (High)",
+          "fallbacks": [
+            "Claude Opus 5.5 (High)",
+            "Gemini 4 Neon (XHigh)"
+          ]
+        },
+        "fe-security-code-reviewer": {
+          "swarmWorker": "fe-reviewer",
+          "subagentModel": "pro",
+          "primary": "Claude Opus 5.5 (High)",
+          "fallbacks": [
+            "Gemini 4 Carbon (High)",
+            "Claude Sonnet 5.5 (High)"
+          ]
+        },
+        "fe-ui-engineer": {
+          "swarmWorker": "fe-ui",
+          "subagentModel": "inherit",
+          "primary": "Claude Sonnet 5.5 (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (High)",
+            "Gemini 4 Neon (Medium)"
+          ]
+        },
+        "fe-state-api-engineer": {
+          "swarmWorker": "fe-state",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (XHigh)",
+          "fallbacks": [
+            "Claude Sonnet 5.5 (High)",
+            "Gemini 4 Neon (High)"
+          ]
+        },
+        "fe-product-analyst": {
+          "swarmWorker": "fe-analyst",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (High)",
+          "fallbacks": [
+            "Claude Sonnet 5.5 (High)",
+            "Gemini 4 Carbon (Medium)"
+          ]
+        },
+        "fe-contract-guardian": {
+          "swarmWorker": "fe-contract",
+          "subagentModel": "inherit",
+          "primary": "Claude Sonnet 5.5 (Medium)",
+          "fallbacks": [
+            "Gemini 4 Neon (High)",
+            "Gemini 4 Hydrogen (XHigh)"
+          ]
+        },
+        "fe-qa-e2e-verifier": {
+          "swarmWorker": "fe-qa",
+          "subagentModel": "flash",
+          "primary": "Gemini 4 Hydrogen (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Claude Sonnet 5.5 (Low)"
+          ]
+        },
+        "fe-performance-a11y-auditor": {
+          "swarmWorker": "fe-perf",
+          "subagentModel": "pro",
+          "onDemand": true,
+          "primary": "Gemini 4 Neon (XHigh)",
+          "fallbacks": [
+            "Claude Sonnet 5.5 (High)",
+            "Gemini 4 Carbon (Medium)"
+          ]
+        },
+        "fe-devops-release": {
+          "swarmWorker": "fe-devops",
+          "subagentModel": "flash",
+          "onDemand": true,
+          "primary": "Gemini 4 Hydrogen (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Claude Sonnet 5.5 (Low)"
+          ]
+        }
+      }
+    },
+    "gemini-only": {
+      "description": "Gemini 4 primary for all FE roles, Claude 5.5 reserved as fallback.",
+      "roles": {
+        "coordinator": {
+          "swarmWorker": "coordinator",
+          "subagentModel": "",
+          "primary": "Orchestrator (Neon)",
+          "fallbacks": [
+            "Orchestrator (Carbon)",
+            "Gemini 4 Neon (XHigh)"
+          ]
+        },
+        "fe-architect": {
+          "swarmWorker": "fe-arch",
+          "subagentModel": "pro",
+          "primary": "Gemini 4 Carbon (High)",
+          "fallbacks": [
+            "Claude Opus 5.5 (High)",
+            "Gemini 4 Neon (XHigh)"
+          ]
+        },
+        "fe-security-code-reviewer": {
+          "swarmWorker": "fe-reviewer",
+          "subagentModel": "pro",
+          "primary": "Gemini 4 Carbon (High)",
+          "fallbacks": [
+            "Claude Opus 5.5 (High)",
+            "Gemini 4 Neon (XHigh)"
+          ]
+        },
+        "fe-ui-engineer": {
+          "swarmWorker": "fe-ui",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (High)",
+          "fallbacks": [
+            "Claude Sonnet 5.5 (High)",
+            "Gemini 4 Neon (Medium)"
+          ]
+        },
+        "fe-state-api-engineer": {
+          "swarmWorker": "fe-state",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (XHigh)",
+          "fallbacks": [
+            "Gemini 4 Neon (High)",
+            "Claude Sonnet 5.5 (High)"
+          ]
+        },
+        "fe-product-analyst": {
+          "swarmWorker": "fe-analyst",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Claude Sonnet 5.5 (High)"
+          ]
+        },
+        "fe-contract-guardian": {
+          "swarmWorker": "fe-contract",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (High)",
+          "fallbacks": [
+            "Claude Sonnet 5.5 (Medium)",
+            "Gemini 4 Hydrogen (XHigh)"
+          ]
+        },
+        "fe-qa-e2e-verifier": {
+          "swarmWorker": "fe-qa",
+          "subagentModel": "flash",
+          "primary": "Gemini 4 Hydrogen (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Claude Sonnet 5.5 (Low)"
+          ]
+        },
+        "fe-performance-a11y-auditor": {
+          "swarmWorker": "fe-perf",
+          "subagentModel": "pro",
+          "onDemand": true,
+          "primary": "Gemini 4 Neon (XHigh)",
+          "fallbacks": [
+            "Gemini 4 Carbon (Medium)",
+            "Claude Sonnet 5.5 (High)"
+          ]
+        },
+        "fe-devops-release": {
+          "swarmWorker": "fe-devops",
+          "subagentModel": "flash",
+          "onDemand": true,
+          "primary": "Gemini 4 Hydrogen (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Claude Sonnet 5.5 (Low)"
+          ]
+        }
+      }
+    },
+    "budget": {
+      "description": "Fast, quota-friendly FE profile using lighter effort tiers.",
+      "roles": {
+        "coordinator": {
+          "swarmWorker": "coordinator",
+          "subagentModel": "",
+          "primary": "Orchestrator (Neon)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Gemini 4 Hydrogen (High)"
+          ]
+        },
+        "fe-architect": {
+          "swarmWorker": "fe-arch",
+          "subagentModel": "pro",
+          "primary": "Gemini 4 Neon (XHigh)",
+          "fallbacks": [
+            "Gemini 4 Carbon (Medium)",
+            "Claude Sonnet 5.5 (High)"
+          ]
+        },
+        "fe-security-code-reviewer": {
+          "swarmWorker": "fe-reviewer",
+          "subagentModel": "pro",
+          "primary": "Claude Sonnet 5.5 (High)",
+          "fallbacks": [
+            "Gemini 4 Carbon (Medium)",
+            "Gemini 4 Neon (XHigh)"
+          ]
+        },
+        "fe-ui-engineer": {
+          "swarmWorker": "fe-ui",
+          "subagentModel": "inherit",
+          "primary": "Claude Sonnet 5.5 (Medium)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Gemini 4 Hydrogen (High)"
+          ]
+        },
+        "fe-state-api-engineer": {
+          "swarmWorker": "fe-state",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (Medium)",
+          "fallbacks": [
+            "Gemini 4 Hydrogen (XHigh)",
+            "Claude Sonnet 5.5 (Medium)"
+          ]
+        },
+        "fe-product-analyst": {
+          "swarmWorker": "fe-analyst",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (Medium)",
+          "fallbacks": [
+            "Gemini 4 Hydrogen (High)",
+            "Claude Sonnet 5.5 (Low)"
+          ]
+        },
+        "fe-contract-guardian": {
+          "swarmWorker": "fe-contract",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (Medium)",
+          "fallbacks": [
+            "Claude Sonnet 5.5 (Medium)",
+            "Gemini 4 Hydrogen (High)"
+          ]
+        },
+        "fe-qa-e2e-verifier": {
+          "swarmWorker": "fe-qa",
+          "subagentModel": "flash",
+          "primary": "Gemini 4 Hydrogen (Medium)",
+          "fallbacks": [
+            "Gemini 4 Hydrogen (Low)",
+            "Gemini 4 Neon (Low)"
+          ]
+        },
+        "fe-performance-a11y-auditor": {
+          "swarmWorker": "fe-perf",
+          "subagentModel": "pro",
+          "onDemand": true,
+          "primary": "Gemini 4 Neon (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Claude Sonnet 5.5 (Medium)"
+          ]
+        },
+        "fe-devops-release": {
+          "swarmWorker": "fe-devops",
+          "subagentModel": "flash",
+          "onDemand": true,
+          "primary": "Gemini 4 Hydrogen (Medium)",
+          "fallbacks": [
+            "Gemini 4 Hydrogen (Low)",
+            "Gemini 4 Neon (Low)"
+          ]
+        }
+      }
+    }
+  }
+}

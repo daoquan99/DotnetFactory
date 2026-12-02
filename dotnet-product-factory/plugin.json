@@ -1,0 +1,5 @@
+{
+  "name": "dotnet-product-factory",
+  "description": "Reusable multi-archetype .NET skill & full-SDLC AI agent kit covering Web API (Modular Monolith), Class Library/NuGet, WPF, WinForms, ASP.NET Core MVC, Blazor, and Worker Services across any tenancy mode.",
+  "version": "1.2.0"
+}

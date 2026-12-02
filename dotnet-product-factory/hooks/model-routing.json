@@ -1,0 +1,445 @@
+{
+  "version": "1.2.0",
+  "defaultProfile": "cross-family",
+  "fallbackPolicy": {
+    "avoidAiCreditsWhenFallbackAvailable": true,
+    "switchOnQuotaZero": true,
+    "switchOnCapacityError": true,
+    "hotSwitchInSwarm": true
+  },
+  "profiles": {
+    "cross-family": {
+      "description": "Balanced Gemini 4 + Claude 5.5 cross-family adversarial debate (recommended).",
+      "roles": {
+        "coordinator": {
+          "swarmWorker": "coordinator",
+          "subagentModel": "",
+          "primary": "Orchestrator (Neon)",
+          "fallbacks": [
+            "Orchestrator (Carbon)",
+            "Gemini 4 Neon (XHigh)",
+            "Claude Sonnet 5.5 (High)"
+          ]
+        },
+        "solution-architect": {
+          "swarmWorker": "architect",
+          "subagentModel": "pro",
+          "primary": "Gemini 4 Carbon (High)",
+          "fallbacks": [
+            "Claude Opus 5.5 (High)",
+            "Gemini 4 Neon (XHigh)"
+          ]
+        },
+        "security-code-reviewer": {
+          "swarmWorker": "reviewer",
+          "subagentModel": "pro",
+          "primary": "Claude Opus 5.5 (High)",
+          "fallbacks": [
+            "Gemini 4 Carbon (High)",
+            "Claude Sonnet 5.5 (High)"
+          ]
+        },
+        "root-cause-investigator": {
+          "swarmWorker": "investigator",
+          "subagentModel": "pro",
+          "primary": "Gemini 4 Carbon (High)",
+          "fallbacks": [
+            "Claude Opus 5.5 (High)",
+            "Gemini 4 Neon (XHigh)"
+          ]
+        },
+        "backend-engineer": {
+          "swarmWorker": "backend",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (XHigh)",
+          "fallbacks": [
+            "Claude Sonnet 5.5 (High)",
+            "Gemini 4 Neon (High)"
+          ]
+        },
+        "migration-engineer": {
+          "swarmWorker": "migration",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (XHigh)",
+          "fallbacks": [
+            "Claude Sonnet 5.5 (High)",
+            "Gemini 4 Carbon (Medium)"
+          ]
+        },
+        "frontend-engineer": {
+          "swarmWorker": "frontend",
+          "subagentModel": "inherit",
+          "primary": "Claude Sonnet 5.5 (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (High)",
+            "Gemini 4 Neon (Medium)"
+          ]
+        },
+        "product-analyst": {
+          "swarmWorker": "analyst",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (High)",
+          "fallbacks": [
+            "Claude Sonnet 5.5 (High)",
+            "Gemini 4 Carbon (Medium)"
+          ]
+        },
+        "contract-guardian": {
+          "swarmWorker": "contract",
+          "subagentModel": "inherit",
+          "primary": "Claude Sonnet 5.5 (Medium)",
+          "fallbacks": [
+            "Gemini 4 Neon (High)",
+            "Gemini 4 Hydrogen (XHigh)"
+          ]
+        },
+        "qa-verifier": {
+          "swarmWorker": "verifier",
+          "subagentModel": "flash",
+          "primary": "Gemini 4 Hydrogen (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Claude Sonnet 5.5 (Low)"
+          ]
+        },
+        "devops-release-engineer": {
+          "swarmWorker": "devops",
+          "subagentModel": "flash",
+          "primary": "Gemini 4 Hydrogen (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Claude Sonnet 5.5 (Low)"
+          ]
+        },
+        "e2e-browser-tester": {
+          "swarmWorker": "e2e",
+          "subagentModel": "flash",
+          "onDemand": true,
+          "primary": "Gemini 4 Neon (Medium)",
+          "fallbacks": [
+            "Claude Sonnet 5.5 (Medium)",
+            "Gemini 4 Hydrogen (High)"
+          ]
+        },
+        "performance-reliability-engineer": {
+          "swarmWorker": "perf",
+          "subagentModel": "pro",
+          "onDemand": true,
+          "primary": "Gemini 4 Neon (XHigh)",
+          "fallbacks": [
+            "Claude Sonnet 5.5 (High)",
+            "Gemini 4 Carbon (Medium)"
+          ]
+        },
+        "dotnet-desktop-engineer": {
+          "swarmWorker": "desktop",
+          "subagentModel": "inherit",
+          "onDemand": true,
+          "primary": "Gemini 4 Neon (XHigh)",
+          "fallbacks": [
+            "Claude Sonnet 5.5 (High)",
+            "Gemini 4 Neon (High)"
+          ]
+        },
+        "dotnet-web-ui-engineer": {
+          "swarmWorker": "dotnet-ui",
+          "subagentModel": "inherit",
+          "onDemand": true,
+          "primary": "Claude Sonnet 5.5 (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (High)",
+            "Gemini 4 Neon (Medium)"
+          ]
+        }
+      }
+    },
+    "gemini-only": {
+      "description": "Gemini 4 primary for all roles, Claude 5.5 reserved as fallback.",
+      "roles": {
+        "coordinator": {
+          "swarmWorker": "coordinator",
+          "subagentModel": "",
+          "primary": "Orchestrator (Neon)",
+          "fallbacks": [
+            "Orchestrator (Carbon)",
+            "Gemini 4 Neon (XHigh)"
+          ]
+        },
+        "solution-architect": {
+          "swarmWorker": "architect",
+          "subagentModel": "pro",
+          "primary": "Gemini 4 Carbon (High)",
+          "fallbacks": [
+            "Claude Opus 5.5 (High)",
+            "Gemini 4 Neon (XHigh)"
+          ]
+        },
+        "security-code-reviewer": {
+          "swarmWorker": "reviewer",
+          "subagentModel": "pro",
+          "primary": "Gemini 4 Carbon (High)",
+          "fallbacks": [
+            "Claude Opus 5.5 (High)",
+            "Gemini 4 Neon (XHigh)"
+          ]
+        },
+        "root-cause-investigator": {
+          "swarmWorker": "investigator",
+          "subagentModel": "pro",
+          "primary": "Gemini 4 Carbon (High)",
+          "fallbacks": [
+            "Claude Opus 5.5 (High)",
+            "Gemini 4 Neon (XHigh)"
+          ]
+        },
+        "backend-engineer": {
+          "swarmWorker": "backend",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (XHigh)",
+          "fallbacks": [
+            "Gemini 4 Neon (High)",
+            "Claude Sonnet 5.5 (High)"
+          ]
+        },
+        "migration-engineer": {
+          "swarmWorker": "migration",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (XHigh)",
+          "fallbacks": [
+            "Gemini 4 Carbon (Medium)",
+            "Claude Sonnet 5.5 (High)"
+          ]
+        },
+        "frontend-engineer": {
+          "swarmWorker": "frontend",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (High)",
+          "fallbacks": [
+            "Claude Sonnet 5.5 (High)",
+            "Gemini 4 Neon (Medium)"
+          ]
+        },
+        "product-analyst": {
+          "swarmWorker": "analyst",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Claude Sonnet 5.5 (High)"
+          ]
+        },
+        "contract-guardian": {
+          "swarmWorker": "contract",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (High)",
+          "fallbacks": [
+            "Claude Sonnet 5.5 (Medium)",
+            "Gemini 4 Hydrogen (XHigh)"
+          ]
+        },
+        "qa-verifier": {
+          "swarmWorker": "verifier",
+          "subagentModel": "flash",
+          "primary": "Gemini 4 Hydrogen (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Claude Sonnet 5.5 (Low)"
+          ]
+        },
+        "devops-release-engineer": {
+          "swarmWorker": "devops",
+          "subagentModel": "flash",
+          "primary": "Gemini 4 Hydrogen (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Claude Sonnet 5.5 (Low)"
+          ]
+        },
+        "e2e-browser-tester": {
+          "swarmWorker": "e2e",
+          "subagentModel": "flash",
+          "onDemand": true,
+          "primary": "Gemini 4 Neon (Medium)",
+          "fallbacks": [
+            "Gemini 4 Hydrogen (High)",
+            "Claude Sonnet 5.5 (Medium)"
+          ]
+        },
+        "performance-reliability-engineer": {
+          "swarmWorker": "perf",
+          "subagentModel": "pro",
+          "onDemand": true,
+          "primary": "Gemini 4 Neon (XHigh)",
+          "fallbacks": [
+            "Gemini 4 Carbon (Medium)",
+            "Claude Sonnet 5.5 (High)"
+          ]
+        },
+        "dotnet-desktop-engineer": {
+          "swarmWorker": "desktop",
+          "subagentModel": "inherit",
+          "onDemand": true,
+          "primary": "Gemini 4 Neon (XHigh)",
+          "fallbacks": [
+            "Gemini 4 Neon (High)",
+            "Claude Sonnet 5.5 (High)"
+          ]
+        },
+        "dotnet-web-ui-engineer": {
+          "swarmWorker": "dotnet-ui",
+          "subagentModel": "inherit",
+          "onDemand": true,
+          "primary": "Gemini 4 Neon (High)",
+          "fallbacks": [
+            "Claude Sonnet 5.5 (High)",
+            "Gemini 4 Neon (Medium)"
+          ]
+        }
+      }
+    },
+    "budget": {
+      "description": "Fast, quota-friendly profile using lighter effort tiers.",
+      "roles": {
+        "coordinator": {
+          "swarmWorker": "coordinator",
+          "subagentModel": "",
+          "primary": "Orchestrator (Neon)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Gemini 4 Hydrogen (High)"
+          ]
+        },
+        "solution-architect": {
+          "swarmWorker": "architect",
+          "subagentModel": "pro",
+          "primary": "Gemini 4 Neon (XHigh)",
+          "fallbacks": [
+            "Gemini 4 Carbon (Medium)",
+            "Claude Sonnet 5.5 (High)"
+          ]
+        },
+        "security-code-reviewer": {
+          "swarmWorker": "reviewer",
+          "subagentModel": "pro",
+          "primary": "Claude Sonnet 5.5 (High)",
+          "fallbacks": [
+            "Gemini 4 Carbon (Medium)",
+            "Gemini 4 Neon (XHigh)"
+          ]
+        },
+        "root-cause-investigator": {
+          "swarmWorker": "investigator",
+          "subagentModel": "pro",
+          "primary": "Gemini 4 Neon (XHigh)",
+          "fallbacks": [
+            "Gemini 4 Carbon (Medium)",
+            "Claude Sonnet 5.5 (High)"
+          ]
+        },
+        "backend-engineer": {
+          "swarmWorker": "backend",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (Medium)",
+          "fallbacks": [
+            "Gemini 4 Hydrogen (XHigh)",
+            "Claude Sonnet 5.5 (Medium)"
+          ]
+        },
+        "migration-engineer": {
+          "swarmWorker": "migration",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Claude Sonnet 5.5 (Medium)"
+          ]
+        },
+        "frontend-engineer": {
+          "swarmWorker": "frontend",
+          "subagentModel": "inherit",
+          "primary": "Claude Sonnet 5.5 (Medium)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Gemini 4 Hydrogen (High)"
+          ]
+        },
+        "product-analyst": {
+          "swarmWorker": "analyst",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (Medium)",
+          "fallbacks": [
+            "Gemini 4 Hydrogen (High)",
+            "Claude Sonnet 5.5 (Low)"
+          ]
+        },
+        "contract-guardian": {
+          "swarmWorker": "contract",
+          "subagentModel": "inherit",
+          "primary": "Gemini 4 Neon (Medium)",
+          "fallbacks": [
+            "Claude Sonnet 5.5 (Medium)",
+            "Gemini 4 Hydrogen (High)"
+          ]
+        },
+        "qa-verifier": {
+          "swarmWorker": "verifier",
+          "subagentModel": "flash",
+          "primary": "Gemini 4 Hydrogen (Medium)",
+          "fallbacks": [
+            "Gemini 4 Hydrogen (Low)",
+            "Gemini 4 Neon (Low)"
+          ]
+        },
+        "devops-release-engineer": {
+          "swarmWorker": "devops",
+          "subagentModel": "flash",
+          "primary": "Gemini 4 Hydrogen (Medium)",
+          "fallbacks": [
+            "Gemini 4 Hydrogen (Low)",
+            "Gemini 4 Neon (Low)"
+          ]
+        },
+        "e2e-browser-tester": {
+          "swarmWorker": "e2e",
+          "subagentModel": "flash",
+          "onDemand": true,
+          "primary": "Gemini 4 Hydrogen (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (Low)",
+            "Claude Sonnet 5.5 (Low)"
+          ]
+        },
+        "performance-reliability-engineer": {
+          "swarmWorker": "perf",
+          "subagentModel": "pro",
+          "onDemand": true,
+          "primary": "Gemini 4 Neon (High)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Claude Sonnet 5.5 (Medium)"
+          ]
+        },
+        "dotnet-desktop-engineer": {
+          "swarmWorker": "desktop",
+          "subagentModel": "inherit",
+          "onDemand": true,
+          "primary": "Gemini 4 Neon (Medium)",
+          "fallbacks": [
+            "Gemini 4 Hydrogen (XHigh)",
+            "Claude Sonnet 5.5 (Medium)"
+          ]
+        },
+        "dotnet-web-ui-engineer": {
+          "swarmWorker": "dotnet-ui",
+          "subagentModel": "inherit",
+          "onDemand": true,
+          "primary": "Claude Sonnet 5.5 (Medium)",
+          "fallbacks": [
+            "Gemini 4 Neon (Medium)",
+            "Gemini 4 Hydrogen (High)"
+          ]
+        }
+      }
+    }
+  }
+}
