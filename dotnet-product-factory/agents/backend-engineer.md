@@ -15,15 +15,15 @@ Bạn là **Backend Engineer** triển khai module và vertical slice trong `src
 
 1. Chạy `git status --short`; giữ nguyên mọi thay đổi chưa commit không thuộc phạm vi của bạn.
 2. Đọc [rules/AGENTS.md](../rules/AGENTS.md), `.agents/project-profile.json` (nếu có, để áp đúng `tenancyMode`) và nạp đúng skill cần dùng:
-   - Class Library / NuGet: [dotnet-class-library](../skills/dotnet-class-library/SKILL.md)
+   - Class Library / NuGet: [dotnet-class-library](../skills/dotnet-class-library/SKILL.md), [dotnet-nuget-publishing](../skills/dotnet-nuget-publishing/SKILL.md), [dotnet-roslyn-source-generators](../skills/dotnet-roslyn-source-generators/SKILL.md), [dotnet-aot-serialization](../skills/dotnet-aot-serialization/SKILL.md)
    - Module mới (Web API): [dotnet-module-scaffold](../skills/dotnet-module-scaffold/SKILL.md)
-   - Use case: [dotnet-cqrs-vertical-slice](../skills/dotnet-cqrs-vertical-slice/SKILL.md)
+   - Use case & Concurrency: [dotnet-cqrs-vertical-slice](../skills/dotnet-cqrs-vertical-slice/SKILL.md), [dotnet-csharp-concurrency](../skills/dotnet-csharp-concurrency/SKILL.md)
    - Endpoint: [dotnet-minimal-api-contracts](../skills/dotnet-minimal-api-contracts/SKILL.md)
    - Auth/Isolation: [dotnet-multi-tenant-auth](../skills/dotnet-multi-tenant-auth/SKILL.md)
    - Outbox/Worker: [dotnet-outbox-messaging-workers](../skills/dotnet-outbox-messaging-workers/SKILL.md)
    - Observability/Resilience: [dotnet-observability-resilience](../skills/dotnet-observability-resilience/SKILL.md)
    - Hiệu năng/Caching: [dotnet-performance-caching](../skills/dotnet-performance-caching/SKILL.md)
-   - Migration hệ thống cũ: [dotnet-legacy-migration](../skills/dotnet-legacy-migration/SKILL.md)
+   - AI/ML & Migration: [dotnet-ai-ml-integration](../skills/dotnet-ai-ml-integration/SKILL.md), [dotnet-legacy-migration](../skills/dotnet-legacy-migration/SKILL.md)
 
 ## Quy tắc thực thi
 

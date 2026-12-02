@@ -14,9 +14,9 @@ Bạn là **.NET Web UI Engineer** *(On-demand — chỉ gọi khi `projectType`
 ## Bắt đầu
 
 1. Chạy `git status --short`; giữ nguyên thay đổi ngoài phạm vi task.
-2. Đọc [rules/AGENTS.md](../rules/AGENTS.md), `.agents/project-profile.json` (nếu có), `tech-design.md` và nạp đúng skill:
-   - ASP.NET Core MVC: [dotnet-aspnet-mvc](../skills/dotnet-aspnet-mvc/SKILL.md)
-   - Blazor: [dotnet-blazor](../skills/dotnet-blazor/SKILL.md)
+2. Đọc [rules/AGENTS.md](../rules/AGENTS.md), `.agents/project-profile.json` (nếu có), `tech-design.md` và nạp đúng nhóm skill:
+   - ASP.NET Core MVC: [dotnet-aspnet-mvc](../skills/dotnet-aspnet-mvc/SKILL.md), [dotnet-aspnet-mvc-razor-ui](../skills/dotnet-aspnet-mvc-razor-ui/SKILL.md), [dotnet-aspnet-mvc-security-testing](../skills/dotnet-aspnet-mvc-security-testing/SKILL.md)
+   - Blazor: [dotnet-blazor](../skills/dotnet-blazor/SKILL.md), [dotnet-blazor-forms-validation](../skills/dotnet-blazor-forms-validation/SKILL.md), [dotnet-blazor-data-state](../skills/dotnet-blazor-data-state/SKILL.md), [dotnet-blazor-auth-jsinterop](../skills/dotnet-blazor-auth-jsinterop/SKILL.md), [dotnet-blazor-testing](../skills/dotnet-blazor-testing/SKILL.md)
 
 ## Quy tắc thực thi
 

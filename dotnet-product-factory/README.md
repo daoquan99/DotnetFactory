@@ -1,19 +1,34 @@
 # .NET Product Factory
 
-Bộ **Plugin + 25 Skills + Rules + 10 Core / 4 On-Demand Full-SDLC AI Agents** tái sử dụng được cho toàn hệ sinh thái **.NET đa Archetype**: **Web API (Modular Monolith)**, **Class Library / NuGet**, **WPF**, **WinForms**, **ASP.NET Core MVC**, **Blazor**, và **Worker Services** — linh hoạt mọi chế độ cô lập (`single-tenant`, `user-scoped`, `multi-tenant`, `service-public`), tương thích Antigravity, Claude Code & Codex CLI.
+Bộ **Plugin + 37 Skills + Rules + 10 Core / 4 On-Demand Full-SDLC AI Agents** tái sử dụng được cho toàn hệ sinh thái **.NET đa Archetype**: **Web API (Modular Monolith)**, **Class Library / NuGet**, **WPF**, **WinForms**, **ASP.NET Core MVC**, **Blazor**, và **Worker Services** — linh hoạt mọi chế độ cô lập (`single-tenant`, `user-scoped`, `multi-tenant`, `service-public`), tương thích Antigravity, Claude Code & Codex CLI.
 
 ## Cấu trúc thư mục
 
-- [plugin.json](./plugin.json) — Manifest Antigravity Plugin (`v1.3.0`).
+- [plugin.json](./plugin.json) — Manifest Antigravity Plugin (`v1.4.0`).
 - [hooks.json](./hooks.json) + [intent-auto-orchestrator.ps1](./hooks/intent-auto-orchestrator.ps1) + [post-code-router.ps1](./hooks/post-code-router.ps1) + [model-routing.json](./hooks/model-routing.json) — Hook `PreInvocation` tự nhận diện `projectType` & `tenancyMode` (từ `.agents/project-profile.json` hoặc prompt) + bơm bảng Model chính/phụ (`cross-family` / `gemini-only` / `budget`), và hook `PostToolUse` + `Stop` tự định tuyến agent kiểm định khi sửa `.cs`/`.xaml`/`.cshtml`/`.razor`. Dùng với Claude Code qua [claude-hooks.example.json](./hooks/claude-hooks.example.json).
 - [rules/AGENTS.md](./rules/AGENTS.md) — Bộ bất biến kiến trúc cốt lõi cho đa archetype `.NET` (7 `projectType`, 4 `tenancyMode`, external I/O/resilience, observability, bảng định tuyến agent & model).
-- `skills/` — 25 kỹ năng kỹ thuật (nạp theo nhu cầu từng loại dự án):
-  - **Archetype chuyên biệt (5 skills):**
-    - [dotnet-class-library](./skills/dotnet-class-library/SKILL.md) *(NuGet, SemVer, Multi-targeting, Trimming/AOT)*
-    - [dotnet-wpf](./skills/dotnet-wpf/SKILL.md) *(WPF MVVM, Generic Host, Dispatcher, High-DPI)*
-    - [dotnet-winforms](./skills/dotnet-winforms/SKILL.md) *(WinForms MVP/MVVM-lite, Designer Serialization Contract, GDI Dispose, High-DPI)*
-    - [dotnet-aspnet-mvc](./skills/dotnet-aspnet-mvc/SKILL.md) *(ASP.NET Core MVC, ViewModels, Antiforgery, XSS, PRG)*
-    - [dotnet-blazor](./skills/dotnet-blazor/SKILL.md) *(Blazor SSR/Server/WASM/Auto, `IDbContextFactory`, bUnit)*
+- `skills/` — 37 kỹ năng kỹ thuật (nạp theo nhu cầu từng loại dự án):
+  - **Blazor Suite (5 skills):**
+    - [dotnet-blazor](./skills/dotnet-blazor/SKILL.md) *(Render Modes SSR/Server/WASM/Auto, kiến trúc nền)*
+    - [dotnet-blazor-forms-validation](./skills/dotnet-blazor-forms-validation/SKILL.md) *(EditForm SSR/Interactive, `SupplyParameterFromForm`, `EditContext`, `InputFile`, Antiforgery)*
+    - [dotnet-blazor-data-state](./skills/dotnet-blazor-data-state/SKILL.md) *(`IDbContextFactory`, `[PersistentState]` prerendering, `CascadingValueSource<T>`, `ErrorBoundary`)*
+    - [dotnet-blazor-auth-jsinterop](./skills/dotnet-blazor-auth-jsinterop/SKILL.md) *(`AuthorizeRouteView`, Identity static routing, collocated `.razor.js`, `IAsyncDisposable`)*
+    - [dotnet-blazor-testing](./skills/dotnet-blazor-testing/SKILL.md) *(bUnit component tests + Playwright cho Blazor Server/WASM & `#blazor-error-ui`)*
+  - **Windows Desktop Suite — WPF & WinForms (6 skills):**
+    - [dotnet-wpf](./skills/dotnet-wpf/SKILL.md) *(Kiến trúc WPF MVVM, Generic Host, Dispatcher, High-DPI)*
+    - [dotnet-wpf-xaml-styling](./skills/dotnet-wpf-xaml-styling/SKILL.md) *(XAML Binding, Converters, `DataTemplate`, `DynamicResource` Light/Dark theme, DataGrid virtualization)*
+    - [dotnet-winforms](./skills/dotnet-winforms/SKILL.md) *(WinForms MVP/MVVM-lite, Designer Serialization Contract, GDI Dispose)*
+    - [dotnet-winforms-binding-controls](./skills/dotnet-winforms-binding-controls/SKILL.md) *(`BindingList<T>`, `BindingSource`, .NET 8+ `Command`, `DataGridView` perf, CodeDOM serialization, High-DPI)*
+    - [dotnet-mvvm-toolkit-di](./skills/dotnet-mvvm-toolkit-di/SKILL.md) *(`CommunityToolkit.Mvvm` 8.x source generators + `Microsoft.Extensions.Hosting` DI)*
+    - [dotnet-desktop-packaging-interop](./skills/dotnet-desktop-packaging-interop/SKILL.md) *(`[LibraryImport]`/P/Invoke + `SafeHandle`, Single-file / MSIX / Velopack, DPAPI)*
+  - **ASP.NET Core MVC Suite (3 skills):**
+    - [dotnet-aspnet-mvc](./skills/dotnet-aspnet-mvc/SKILL.md) *(Controller mỏng, ViewModels, PRG, Antiforgery)*
+    - [dotnet-aspnet-mvc-razor-ui](./skills/dotnet-aspnet-mvc-razor-ui/SKILL.md) *(Layouts, ViewComponents, TagHelpers, HTMX progressive enhancement, responsive Razor)*
+    - [dotnet-aspnet-mvc-security-testing](./skills/dotnet-aspnet-mvc-security-testing/SKILL.md) *(Chống Over-Posting/CSRF/XSS/Open Redirect + `WebApplicationFactory` HTML & Antiforgery tests)*
+  - **Class Library & NuGet Suite (3 skills):**
+    - [dotnet-class-library](./skills/dotnet-class-library/SKILL.md) *(Public API tối giản, SemVer, `ConfigureAwait(false)`, Multi-targeting, Trimming/AOT)*
+    - [dotnet-nuget-publishing](./skills/dotnet-nuget-publishing/SKILL.md) *(Local `.nupkg` verification, SourceLink, `.snupkg` & keyless GitHub Actions OIDC Trusted Publishing)*
+    - [dotnet-roslyn-source-generators](./skills/dotnet-roslyn-source-generators/SKILL.md) *(`IIncrementalGenerator` caching, value-equatable models, diagnostics & `CSharpGeneratorDriver` tests)*
   - **Backend / Modular Monolith / Data / Messaging (12 skills):**
     - [dotnet-modular-monolith-bootstrap](./skills/dotnet-modular-monolith-bootstrap/SKILL.md) (kèm [building-blocks-blueprint.md](./skills/dotnet-modular-monolith-bootstrap/references/building-blocks-blueprint.md))
     - [dotnet-module-scaffold](./skills/dotnet-module-scaffold/SKILL.md) (kèm [new-module.ps1](./skills/dotnet-module-scaffold/scripts/new-module.ps1))

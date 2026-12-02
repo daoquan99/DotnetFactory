@@ -235,12 +235,12 @@ function Resolve-ProjectProfile {
     }
 
     $archetypeHintMap = @{
-        'class-library'  = 'Nap skill `dotnet-class-library`. Giu cau truc gon (src/<Lib> + tests/<Lib>.UnitTests); KHONG ep 8-project Modular Monolith / EF Core / Outbox.'
-        'wpf'            = 'Nap skill `dotnet-wpf` va dung on-demand agent `dotnet-desktop-engineer` (MVVM + DI + Dispatcher/async safety). KHONG ep 8-project Web API / Outbox neu khong can.'
-        'winforms'       = 'Nap skill `dotnet-winforms` va dung on-demand agent `dotnet-desktop-engineer` (MVP/MVVM-lite, giu sach Form.Designer.cs, High-DPI, GDI Dispose). KHONG ep 8-project Web API / Outbox.'
-        'aspnet-mvc'     = 'Nap skill `dotnet-aspnet-mvc` va dung on-demand agent `dotnet-web-ui-engineer` (ViewModel tach Entity, Antiforgery, PRG, responsive desktop/mobile).'
-        'blazor'         = 'Nap skill `dotnet-blazor` va dung on-demand agent `dotnet-web-ui-engineer` (chot RenderMode, dung IDbContextFactory tren Blazor Server, bUnit + Playwright E2E).'
-        'worker-service' = 'Nap skill `dotnet-outbox-messaging-workers` va `dotnet-observability-resilience`.'
+        'class-library'  = 'Nap nhom skill `dotnet-class-library`, `dotnet-nuget-publishing`, `dotnet-aot-serialization` (va `dotnet-roslyn-source-generators` neu can). Giu cau truc gon (src/<Lib> + tests/<Lib>.UnitTests); KHONG ep 8-project Modular Monolith / EF Core / Outbox.'
+        'wpf'            = 'Nap nhom skill `dotnet-wpf`, `dotnet-wpf-xaml-styling`, `dotnet-mvvm-toolkit-di` (va `dotnet-desktop-packaging-interop` khi dong goi/interop) cung on-demand agent `dotnet-desktop-engineer`. KHONG ep 8-project Web API / Outbox neu khong can.'
+        'winforms'       = 'Nap nhom skill `dotnet-winforms`, `dotnet-winforms-binding-controls`, `dotnet-mvvm-toolkit-di` (va `dotnet-desktop-packaging-interop` khi dong goi/interop) cung on-demand agent `dotnet-desktop-engineer`. KHONG ep 8-project Web API / Outbox.'
+        'aspnet-mvc'     = 'Nap nhom skill `dotnet-aspnet-mvc`, `dotnet-aspnet-mvc-razor-ui`, `dotnet-aspnet-mvc-security-testing` cung on-demand agent `dotnet-web-ui-engineer`.'
+        'blazor'         = 'Nap nhom skill `dotnet-blazor`, `dotnet-blazor-forms-validation`, `dotnet-blazor-data-state`, `dotnet-blazor-auth-jsinterop`, `dotnet-blazor-testing` cung on-demand agent `dotnet-web-ui-engineer`.'
+        'worker-service' = 'Nap skill `dotnet-outbox-messaging-workers`, `dotnet-csharp-concurrency`, `dotnet-observability-resilience`.'
         'web-api'        = 'Nap skill `dotnet-modular-monolith-bootstrap` / `dotnet-cqrs-vertical-slice` / `dotnet-minimal-api-contracts`.'
     }
 

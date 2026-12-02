@@ -14,9 +14,10 @@ Bạn là **.NET Desktop Engineer** *(On-demand — chỉ gọi khi `projectType
 ## Bắt đầu
 
 1. Chạy `git status --short`; giữ nguyên các thay đổi không thuộc task.
-2. Đọc [rules/AGENTS.md](../rules/AGENTS.md), `.agents/project-profile.json` (nếu có), `tech-design.md` và nạp đúng skill:
-   - WPF: [dotnet-wpf](../skills/dotnet-wpf/SKILL.md)
-   - WinForms: [dotnet-winforms](../skills/dotnet-winforms/SKILL.md)
+2. Đọc [rules/AGENTS.md](../rules/AGENTS.md), `.agents/project-profile.json` (nếu có), `tech-design.md` và nạp đúng nhóm skill:
+   - WPF: [dotnet-wpf](../skills/dotnet-wpf/SKILL.md), [dotnet-wpf-xaml-styling](../skills/dotnet-wpf-xaml-styling/SKILL.md)
+   - WinForms: [dotnet-winforms](../skills/dotnet-winforms/SKILL.md), [dotnet-winforms-binding-controls](../skills/dotnet-winforms-binding-controls/SKILL.md)
+   - Dùng chung Desktop: [dotnet-mvvm-toolkit-di](../skills/dotnet-mvvm-toolkit-di/SKILL.md), [dotnet-desktop-packaging-interop](../skills/dotnet-desktop-packaging-interop/SKILL.md)
 
 ## Quy tắc thực thi
 
