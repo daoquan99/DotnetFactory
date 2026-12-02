@@ -12,7 +12,11 @@ description: >-
 
 ## 1. EF Core & Dapper Query Hygiene
 
-- **Read path chỉ đọc**: Luôn gắn `.AsNoTracking()` (hoặc projection `.Select(...)` thẳng sang DTO) cho Query handler; không tải toàn bộ Aggregate + graph lớn chỉ để lấy vài cột hiển thị.
+- **Read path chỉ đọc**: Luôn gắn `.AsNoTracking()` (hoặc projection `.Select(...)` thẳng sang DTO) cho Query handler; lưu ý entity lồng bên trong DTO/record vẫn bị EF Core track mặc định nếu thiếu `.AsNoTracking()`.
+- **Tránh bẫy premature materialization & SARGability (chuẩn `dotnet/skills` MIT)**:
+  - Kiểm tra ranh giới `IQueryable<T>` vs `IEnumerable<T>` trong helper (đừng kéo toàn bộ bảng lên RAM rồi mới `.Where()` hay enumerate lại 2 lần); dùng `.TagWith("...")` + command logging để đếm chính xác số câu SQL.
+  - Viết điều kiện tìm kiếm thân thiện index (SARGable): dùng nửa khoảng `CreatedAt >= start && CreatedAt < end` thay vì bọc hàm `CreatedAt.Year == year`.
+  - Chỉ đánh lỗi dựa trên bằng chứng code/SQL/migration thật (không báo nhầm vòng lặp sửa entity rồi gọi 1 lần `SaveChangesAsync()` là `SaveChanges` trong vòng lặp).
 - **Chống N+1 & Cartesian Explosion**:
   - Cấm gọi query DB bên trong vòng lặp `foreach`.
   - Khi cần `Include` từ 2 collection trở lên, dùng `.AsSplitQuery()` hoặc tách truy vấn projection/Dapper.

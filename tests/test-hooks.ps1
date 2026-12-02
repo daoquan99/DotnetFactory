@@ -363,6 +363,14 @@ try {
         'dotnet-winforms',
         'dotnet-aspnet-mvc',
         'dotnet-blazor',
+        'dotnet-csharp-concurrency',
+        'dotnet-aot-serialization',
+        'dotnet-test-quality-antipatterns',
+        'dotnet-benchmarking-diagnostics',
+        'dotnet-msbuild-cpm',
+        'dotnet-aspire-testing-containers',
+        'dotnet-ai-ml-integration',
+        'dotnet-version-upgrade',
         'sdlc-orchestrator'
     )
     foreach ($sk in $requiredSkills) {

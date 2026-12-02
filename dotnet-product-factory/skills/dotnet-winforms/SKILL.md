@@ -19,9 +19,11 @@ description: >-
 - Chọn 1 trong 2 mẫu gọn nhẹ:
   - **MVP (Passive View)**: Form implement interface `I<Screen>View` (expose property + event), `Presenter` điều phối gọi service và cập nhật lại View → dễ unit test 100%.
   - **MVVM-lite (.NET 8+)**: Dùng `BindingSource` + `DataBindings` + `INotifyPropertyChanged` / `CommunityToolkit.Mvvm` (`Command` trên `Button` có sẵn từ .NET 7/8+).
-- **Bảo vệ Visual Studio Designer**:
-  - **Không** đặt logic nghiệp vụ hay lệnh DI vào trong `InitializeComponent()` của `*.Designer.cs`.
-  - Giữ sạch cấu trúc `partial class` (`MyForm.cs` vs `MyForm.Designer.cs`) và constructor không tham số nếu cần mở Designer (hoặc giữ tách biệt phần khởi tạo dịch vụ).
+- **Bảo vệ Visual Studio Designer (Non-Negotiable Designer Serialization Contract — chuẩn `dotnet/skills` MIT)**:
+  - Coi `InitializeComponent()` trong `*.Designer.cs` là **định dạng serialization**, không phải code nghiệp vụ: **cấm** thêm `if`/`for`/`try`/`await`/lambda/local variable vào `Controls.Add(...)` hay sửa cú pháp sinh sẵn.
+  - Mọi control/component phải là field cấp class, nối event bằng named handler ở file partial chính; cân bằng tuyệt đối cặp `BeginInit`/`EndInit` và `SuspendLayout`/`ResumeLayout`; giữ đường dẫn constructor không tham số dùng được ở design-time (không khởi tạo DB/service thật khi Designer load).
+  - Các component như `Timer`, `BindingSource`, `ImageList` phải gắn vào `components` (`IContainer`) để tự giải phóng cùng Form; danh sách data-bound dùng **`BindingList<T>`** (không dùng `ObservableCollection<T>` làm `DataSource` WinForms).
+  - Tách logic async sang method trả về `Task` (test được) rồi để `async void` handler chỉ làm `try { await RefreshAsync(); } ... finally { ReEnableUi(); }`.
 
 ## 2. DI, UI Thread & Async Safety
 
